@@ -8,7 +8,7 @@ CXX     = g++
 CXXFLAGS = -Wall -O0 -g -std=c++17
 
 All: all
-all: main
+all: main GameTesterMain
 
 # The two executables
 # The game: main.cpp + the entity classes + the introduction scene
@@ -16,10 +16,15 @@ all: main
 main: main.cpp GameEntities.o Introduction.o GameEntities.h Display.h Introduction.h
 	$(CXX) $(CXXFLAGS) main.cpp GameEntities.o Introduction.o -o main
 
+GameTesterMain: GameTesterMain.cpp GameEntities.o GameTester.o
+	$(CXX) $(CXXFLAGS) GameTesterMain.cpp GameEntities.o GameTester.o -o GameTesterMain
 
 # The -c command produces the object file
 GameEntities.o: GameEntities.cpp GameEntities.h
 	$(CXX) $(CXXFLAGS) -c GameEntities.cpp -o GameEntities.o
+
+GameTester.o: GameTester.cpp GameTester.h GameEntities.h
+	$(CXX) $(CXXFLAGS) -c GameTester.cpp -o GameTester.o
 
 Introduction.o: Introduction.cpp Introduction.h Display.h
 	$(CXX) $(CXXFLAGS) -c Introduction.cpp -o Introduction.o

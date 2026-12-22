@@ -1,1 +1,36 @@
+# Secrets & local config
+.env
+secrets.json
+
+# Dependencies & build output
+node_modules/
+dist/
+
+# Logs & OS clutter
+*.log
 .DS_Store
+
+# Compiled object files
+*.o
+*.obj
+
+# Executables & libraries
+*.exe
+*.out
+*.app
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+
+# Common build directories (if you use CMake or Make)
+build/
+bin/
+obj/
+
+# Exécutable et symboles de débogage macOS
+main
+GameTesterMain
+*.dSYM/
+
